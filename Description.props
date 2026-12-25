@@ -6,10 +6,10 @@
 PackageName=wekaRAPIDS
 
 # Version (required)
-Version=0.1.1
+Version=0.2.0
 
 #Date
-Date=2022-06-16
+Date=2026-12-25
 
 # Title (required)
 Title=Provides integration with RAPIDS in Weka.
@@ -26,12 +26,12 @@ Maintainer=Weka team <wekalist@list.scms.waikato.ac.nz>
 License=GPL 3.0
 
 # Description (required)
-Description=Integration with RAPIDS for Weka. Python version 3.8.x or 3.9.x is required.
+Description=Integration with RAPIDS for Weka. Requires a Python environment (3.10 or later) with RAPIDS and Jep 4.4.0.
 
-Changes=Initial version for the integration with RAPIDS.
+Changes=Python now runs inside WEKA through Jep instead of in a separate server process.
 
 # Package URL for obtaining the package archive (required)
-PackageURL=https://github.com/Waikato/wekaRAPIDS/releases/download/v0.1/wekaRAPIDS.zip
+PackageURL=https://github.com/Waikato/wekaRAPIDS/releases/download/v0.2.0/wekaRAPIDS.zip
 
 # URL for further information
 URL=https://github.com/Waikato/wekaRAPIDS
@@ -51,7 +51,6 @@ OSName=linux
 # Specify which architecture the package can operate with. Omitting this entry indicates no restriction. (optional)
 OSArch=64
 
-MessageToDisplayOnInstallation=This package requires python (3.8 or 3.9) to be installed on your\n\
- computer before it can be used. The python command must be in the PATH. Within python it requires the:\n\
- following packages: RAPIDS packages. Please follow the instruction in https://rapids.ai/ to install \n\
- relative packages.
+MessageToDisplayOnInstallation=This package requires a conda environment with RAPIDS and Jep 4.4.0 (Python 3.10\n\
+ or later). wekaRAPIDS finds it by itself; to choose one, open Tools > wekaRAPIDS in the GUI Chooser.\n\
+ See https://github.com/Waikato/wekaRAPIDS for how to create the environment.
