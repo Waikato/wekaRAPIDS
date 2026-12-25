@@ -1,5 +1,3 @@
-package weka.classifiers.rapids;
-
 /*
  *   This program is free software: you can redistribute it and/or modify
  *   it under the terms of the GNU General Public License as published by
@@ -15,42 +13,33 @@ package weka.classifiers.rapids;
  *   along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-/*
- * Copyright 2015 University of Waikato
- */
-
-
-import junit.framework.Test;
-import junit.framework.TestSuite;
-import weka.classifiers.AbstractClassifierTest;
-import weka.classifiers.Classifier;
-
+package weka.classifiers.rapids;
 
 /**
- * Tests the CuML LearnClassifier
+ * WEKA wrapper for cuML's KNeighborsRegressor.
  *
  * @author Justin Liu (justin{[dot]}l{[at]}waikato{[dot]}ac{[dot]}nz)
- * @version $Revision: $
  */
-public class CuMLClassifierTest extends AbstractClassifierTest {
-    public CuMLClassifierTest(String name) {
-        super(name);
-    }
+public class CuMLKNeighborsRegressor extends AbstractCuMLKNeighbors {
 
-    public Classifier getClassifier() {
-        return new CuMLClassifier();
-    }
+    private static final long serialVersionUID = 1002947062832169L;
 
-    public static Test suite() {
-        return new TestSuite(CuMLClassifierTest.class);
-    }
-
-    public static void main(String[] args) {
-        junit.textui.TestRunner.run(suite());
+    @Override
+    protected String description() {
+        return "K nearest neighbours for regression: averages the most similar training instances.";
     }
 
     @Override
-    protected boolean canPredict(int type) {
+    protected String module() {
+        return "neighbors";
+    }
+
+    @Override
+    protected boolean isRegressor() {
         return true;
+    }
+
+    public static void main(String[] args) {
+        runClassifier(new CuMLKNeighborsRegressor(), args);
     }
 }

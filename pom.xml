@@ -5,12 +5,12 @@
 
   <groupId>nz.ac.waikato.cms.weka</groupId>
   <artifactId>wekaRAPIDS</artifactId>
-  <version>0.1-SNAPSHOT</version>
+  <version>0.2.0-SNAPSHOT</version>
   <packaging>jar</packaging>
 
   <name>wekaRAPIDS</name>
   <description>
-Integration with RAPIDS for Weka. Python version 3.8.x or 3.9.x is required. Also requires the following packages to be installed in python: numpy, pandas, matplotlib and scikit-learn.
+Integration with RAPIDS for Weka. Requires a Python environment (3.10 or later) with RAPIDS and Jep 4.4.0.
   </description>
   <url>https://github.com/Waikato/wekaRAPIDS</url>
   <organization>
@@ -84,6 +84,13 @@ Integration with RAPIDS for Weka. Python version 3.8.x or 3.9.x is required. Als
     </profile>
 
     <profile>
+      <!-- also run the tests that need a GPU -->
+      <id>gpu-tests</id>
+      <properties>
+        <gpu.tests.exclude>none</gpu.tests.exclude>
+      </properties>
+    </profile>
+    <profile>
       <!-- used for skipping tests -->
       <id>no-tests</id>
       <properties>
@@ -99,34 +106,20 @@ Integration with RAPIDS for Weka. Python version 3.8.x or 3.9.x is required. Als
       <version>[3.8.0,)</version>
     </dependency>
 
+    <!-- Users need the same version in their Python environment; see
+         JepRuntime.JEP_VERSION -->
+    <dependency>
+      <groupId>org.ninia</groupId>
+      <artifactId>jep</artifactId>
+      <version>4.4.0</version>
+    </dependency>
+
     <dependency>
       <groupId>de.sciss</groupId>
       <artifactId>jsyntaxpane</artifactId>
       <version>1.0.0</version>
     </dependency>
 
-    <dependency>
-      <groupId>com.fasterxml.jackson.core</groupId>
-      <artifactId>jackson-databind</artifactId>
-      <version>2.10.1</version>
-    </dependency>
-    <dependency>
-      <groupId>com.fasterxml.jackson.module</groupId>
-      <artifactId>jackson-module-parameter-names</artifactId>
-      <version>2.10.1</version>
-    </dependency>
-
-    <dependency>
-      <groupId>commons-codec</groupId>
-      <artifactId>commons-codec</artifactId>
-      <version>1.3</version>
-    </dependency>
-
-    <dependency>
-      <groupId>commons-io</groupId>
-      <artifactId>commons-io</artifactId>
-      <version>1.3.2</version>
-    </dependency>
     
     <dependency>
       <groupId>nz.ac.waikato.cms.weka</groupId>
@@ -143,36 +136,11 @@ Integration with RAPIDS for Weka. Python version 3.8.x or 3.9.x is required. Als
       <scope>test</scope>
     </dependency>
 
-    <dependency>
-      <groupId>org.bytedeco</groupId>
-      <artifactId>cuda-platform</artifactId>
-      <version>11.6-8.3-1.5.7</version>
-    </dependency>
-
-    <!-- https://mvnrepository.com/artifact/ai.rapids/cudf -->
-    <dependency>
-      <groupId>ai.rapids</groupId>
-      <artifactId>cudf</artifactId>
-      <version>22.04.0</version>
-    </dependency>
-
-    <!-- https://mvnrepository.com/artifact/org.slf4j/slf4j-api -->
-    <dependency>
-      <groupId>org.slf4j</groupId>
-      <artifactId>slf4j-api</artifactId>
-      <version>1.7.36</version>
-    </dependency>
-
-    <!-- https://mvnrepository.com/artifact/org.slf4j/slf4j-simple -->
-    <dependency>
-      <groupId>org.slf4j</groupId>
-      <artifactId>slf4j-simple</artifactId>
-      <version>1.7.36</version>
-    </dependency>
   </dependencies>
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <gpu.tests.exclude>**/*GpuTest.java</gpu.tests.exclude>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
   </properties>
 
@@ -203,6 +171,7 @@ Integration with RAPIDS for Weka. Python version 3.8.x or 3.9.x is required. Als
           <include>**/*.png</include>
           <include>**/*.properties</include>
           <include>**/*.props</include>
+          <include>**/*.py</include>
           <include>**/*.txt</include>
           <include>**/*.xml</include>
           <include>**/DatabaseUtils.props.*</include>
@@ -258,6 +227,11 @@ Integration with RAPIDS for Weka. Python version 3.8.x or 3.9.x is required. Als
             <includes>
               <include>**/*Test.java</include>
             </includes>
+            <!-- *GpuTest classes need a CUDA GPU and a RAPIDS Python environment;
+                 run them with: mvn test -P gpu-tests -->
+            <excludes>
+              <exclude>${gpu.tests.exclude}</exclude>
+            </excludes>
             <disableXmlReport>true</disableXmlReport>
             <redirectTestOutputToFile>true</redirectTestOutputToFile>
             <systemPropertyVariables>
