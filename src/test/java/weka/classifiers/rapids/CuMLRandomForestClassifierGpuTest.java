@@ -1,5 +1,3 @@
-package weka.classifiers.rapids;
-
 /*
  *   This program is free software: you can redistribute it and/or modify
  *   it under the terms of the GNU General Public License as published by
@@ -15,9 +13,7 @@ package weka.classifiers.rapids;
  *   along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-/*
- * Copyright 2015 University of Waikato
- */
+package weka.classifiers.rapids;
 
 import junit.framework.Test;
 import junit.framework.TestSuite;
@@ -25,25 +21,20 @@ import weka.classifiers.AbstractClassifierTest;
 import weka.classifiers.Classifier;
 
 /**
- * Tests the CuML LearnClassifier
- *
- * @author Justin Liu (justin{[dot]}l{[at]}waikato{[dot]}ac{[dot]}nz)
- * @version $Revision: $
+ * WEKA's own tests for a classifier on a single GPU.
  */
-public class CuMLDaskClassifierTest extends AbstractClassifierTest {
-    public CuMLDaskClassifierTest(String name) {
+public class CuMLRandomForestClassifierGpuTest extends AbstractClassifierTest {
+
+    public CuMLRandomForestClassifierGpuTest(String name) {
         super(name);
     }
 
+    @Override
     public Classifier getClassifier() {
-        return new CuMLDaskClassifier();
+        return new CuMLRandomForestClassifier();
     }
 
     public static Test suite() {
-        return new TestSuite(CuMLDaskClassifierTest.class);
-    }
-
-    public static void main(String[] args) {
-        junit.textui.TestRunner.run(suite());
+        return new TestSuite(CuMLRandomForestClassifierGpuTest.class);
     }
 }
