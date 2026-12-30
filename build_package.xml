@@ -188,6 +188,8 @@
        <fileset dir="${lib}">
          <include name="*.jar"/>
          <include name="*.zip"/>
+         <!-- needed to compile, but provided by the WEKA that loads the package -->
+         <exclude name="weka-dev-*.jar"/>
        </fileset>
     </copy>
     <mkdir dir="${dist}/${package}/doc"/>

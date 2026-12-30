@@ -1,0 +1,52 @@
+# Publishes wekaRAPIDS.zip as a GitHub release when a version tag is pushed.
+# The WEKA package manager downloads it from the PackageURL in Description.props.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check that Description.props matches the tag
+        run: |
+          property() { sed -n "s/^$1=//p" Description.props | tr -d '\r'; }
+          check() {
+            if [ "$2" != "$3" ]; then
+              echo "::error file=Description.props::$1 is '$2', but tag $GITHUB_REF_NAME needs '$3'"
+              return 1
+            fi
+          }
+          ok=true
+          check Version "$(property Version)" "${GITHUB_REF_NAME#v}" || ok=false
+          check PackageURL "$(property PackageURL)" \
+            "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME/wekaRAPIDS.zip" || ok=false
+          $ok
+
+      # The package must run on Java 8. Newer compilers don't notice the use of newer APIs.
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '8'
+
+      - name: Run the offline tests
+        run: mvn -B -ntp test
+
+      - name: Build the package
+        run: |
+          mvn -B -ntp dependency:copy-dependencies
+          ant -f build_package.xml make_package
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/wekaRAPIDS.zip \
+            --verify-tag --title "wekaRAPIDS - $GITHUB_REF_NAME" --generate-notes

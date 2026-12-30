@@ -30,6 +30,8 @@ ant -f build_package.xml make_package
 - `make_package` moves every `dist/*.jar` into the package, so clear out jars left by `mvn package` first.
 - Never run the Ant `superclean` target: it deletes `src/main/java`.
 
+To release, set `Version`, `Date`, `Changes` and `PackageURL` in `Description.props`, then push the tag `v<Version>` to `Waikato/wekaRAPIDS`. `.github/workflows/release.yml` runs the offline tests, builds the zip and publishes it as a GitHub release; it fails if the version or URL doesn't match the tag. It has no GPU, so run the GPU tests before tagging.
+
 `test.sh` is an end-to-end run of most learners. It needs the package installed, a GPU, and `WEKA_CP`; see its header.
 
 ## Architecture
