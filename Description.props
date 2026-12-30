@@ -9,7 +9,7 @@ PackageName=wekaRAPIDS
 Version=0.2.0
 
 #Date
-Date=2026-12-25
+Date=2026-12-30
 
 # Title (required)
 Title=Provides integration with RAPIDS in Weka.
